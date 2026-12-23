@@ -6,6 +6,7 @@ import {
   Locator,
 } from '@playwright/test'
 import { _electron as electron } from 'playwright'
+import { createRequire } from 'module'
 import * as path from 'path'
 
 // Extend Window interface for TypeScript
@@ -162,7 +163,16 @@ test.beforeAll(async () => {
     )
   }
 
+  // Run the playground's own Electron. Left to itself Playwright launches the
+  // one installed at the repo root, so a playground Electron bump would pass
+  // without ever being run. Resolved here because global-setup.ts has to
+  // install the playground's dependencies first.
+  const playgroundRequire = createRequire(
+    path.join(PLAYGROUND_PATH, 'package.json'),
+  )
+
   electronApp = await electron.launch({
+    executablePath: playgroundRequire('electron') as string,
     args: launchArgs,
   })
 
