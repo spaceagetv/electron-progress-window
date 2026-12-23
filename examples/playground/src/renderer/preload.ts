@@ -87,7 +87,7 @@ function init() {
         const error = el.dataset.error === 'true'
         const theme = el.dataset.theme
         const cssCustom = el.dataset.cssCustom === 'true'
-        const time = parseInt(timeString, 10)
+        const time = parseInt(timeString ?? '', 10)
 
         // Use the validated send function
         sendTimerButtonClick({
