@@ -1220,6 +1220,25 @@ describe('ProgressWindow', () => {
       await itemPromise
     })
 
+    it('should ignore a content size update that arrives after the window closed', () => {
+      const progressWindow = new ProgressWindow()
+      const browserWindow = progressWindow.browserWindow
+      if (!browserWindow) throw new Error('no browserWindow')
+      const setContentBounds = browserWindow.setContentBounds as SinonSpy
+      browserWindow.emit('closed')
+      expect(progressWindow.browserWindow).toBeNull()
+      setContentBounds.resetHistory()
+
+      expect(() =>
+        browserWindow.webContents.ipc.emit(
+          'progress-update-content-size',
+          null,
+          { width: 300, height: 80 },
+        ),
+      ).not.toThrow()
+      expect(setContentBounds.called).toBe(false)
+    })
+
     it('should show window after fallback timeout if renderer does not respond', async () => {
       // Create a window and remove the automatic content size emulation
       // so we can test the fallback behavior
