@@ -939,12 +939,10 @@ export class ProgressWindow extends ProgressWindowInstanceEventsEmitter {
    * @internal
    */
   #updateContentSize(newDimensions: { width: number; height: number }) {
-    // istanbul ignore next
-    if (!this.browserWindow) {
-      throw new Error(
-        'ProgressWindow.updateContentSize() called without browserWindow instance',
-      )
-    }
+    // A resize message can still arrive after the window has closed. There is
+    // nothing left to resize, and throwing here is an uncaught main-process
+    // exception in the host app.
+    if (!this.browserWindow) return
 
     // Renderer has processed items - if we're waiting to show, now is the time
     if (this.#showPending) {

@@ -1,6 +1,6 @@
 {
   "name": "@spaceagetv/electron-progress-window",
-  "version": "2.3.3",
+  "version": "2.3.4",
   "description": "Display single or multiple progress bars in an Electron app",
   "repository": {
     "type": "git",
@@ -91,5 +91,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "allowScripts": {
+    "fsevents": false
   }
 }
